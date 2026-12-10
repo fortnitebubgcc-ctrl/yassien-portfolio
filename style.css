@@ -1,345 +1,300 @@
-/* إعدادات الصفحة */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --green: #123d2b;
+    --green-light: #1d6745;
+    --gold: #d5ad60;
+    --white: #ffffff;
+    --background: #f7f8f4;
+    --text: #183126;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
     scroll-behavior: smooth;
 }
 
 body {
-    background-color: #101827;
-    color: white;
-    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
 }
 
-/* شريط التنقل */
-nav {
+header {
+    background: var(--green);
+    padding: 15px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 8%;
-    background-color: #172337;
-}
-nav h2 {
-    color: #38bdf8;
-    font-size: 28px;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 25px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: #38bdf8;
-}
-
-/* القسم الرئيسي */
-#home {
-    min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px;
-}
-
-#home h1 {
-    font-size: 48px;
-    color: #38bdf8;
-    margin-bottom: 20px;
-}
-
-#home p {
-    font-size: 20px;
-    color: #cbd5e1;
-    margin-bottom: 30px;
-}
-
-/* الأزرار */
-button {
-    background-color: #38bdf8;
-    color: #101827;
-    border: none;
-    padding: 14px 30px;
-    border-radius: 10px;
-    font-size: 17px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    background-color: white;
-    transform: translateY(-3px);
-}
-
-/* الأقسام */
-section:not(#home) {
-    padding: 70px 8%;
-    text-align: center;
-}
-
-section h2 {
-    color: #38bdf8;
-    font-size: 32px;
-    margin-bottom: 25px;
-}
-
-section p {
-    font-size: 19px;
-    color: #cbd5e1;
-}
-
-/* المهارات */
-.skills-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
     gap: 20px;
 }
 
-.skill {
-    background-color: #1e293b;
-    border: 1px solid #38bdf8;
-    padding: 25px 40px;
-    border-radius: 12px;
-    font-size: 20px;
-    transition: 0.3s;
+.logo {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 900;
+    text-decoration: none;
 }
 
-.skill:hover {
-    background-color: #38bdf8;
-    color: #101827;
-    transform: translateY(-5px);
-}
-
-/* الموبايل */
-@media (max-width: 600px) {
-    nav {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    nav ul {
-        gap: 12px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    #home h1 {
-        font-size: 32px;
-    }
-}
-/* ظهور تدريجي للأقسام */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-#home {
-    animation: fadeIn 1.2s ease;
-}
-
-section:not(#home) {
-    animation: fadeIn 1.5s ease;
-}
-
-/* خط تحت روابط القائمة */
-nav a {
-    position: relative;
-}
-
-nav a::after {
-    content: "";
-    position: absolute;
-    bottom: -7px;
-    right: 0;
-    width: 0;
-    height: 2px;
-    background-color: #38bdf8;
-    transition: 0.3s;
-}
-
-nav a:hover::after {
-    width: 100%;
-}
-
-/* تأثير البطاقات */
-.skill {
-    cursor: pointer;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-}
-
-/* تحسين شكل الأقسام */
-#about, #skills, #contact {
-    border-top: 1px solid #26364d;
-}
-/* Projects Section */
-
-.projects-container {
+.nav-links {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
     gap: 25px;
-    margin-top: 35px;
 }
 
-.project-card {
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 15px;
-    padding: 30px;
-    width: 300px;
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
     transition: 0.3s;
 }
 
-.project-card:hover {
-    transform: translateY(-10px);
-    border-color: #38bdf8;
-    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+.nav-links a:hover {
+    color: var(--gold);
 }
 
-.project-card h3 {
-    color: #38bdf8;
-    margin-bottom: 15px;
+.nav-btn, .main-btn {
+    background: var(--gold);
+    color: var(--green);
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 800;
 }
 
-.project-card p {
-    color: #cbd5e1;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.project-card span {
-    color: #38bdf8;
-    font-size: 14px;
-}
-/* Profile Image */
-
-.profile-image {
-    width: 170px;
-    height: 170px;
-    margin: 0 auto 30px;
-    border-radius: 50%;
-    padding: 5px;
-    border: 3px solid #38bdf8;
-    box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+.hero {
+    min-height: 490px;
+    padding: 70px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, #123d2b, #1d6745);
+    color: white;
     overflow: hidden;
 }
 
-.profile-image img {
+.hero-content {
+    max-width: 600px;
+}
+
+.tag {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--gold);
+    display: block;
+}
+
+.hero p {
+    color: #e0e8e1;
+    margin-bottom: 30px;
+    line-height: 2;
+}
+
+.hero-icon {
+    font-size: 150px;
+}
+
+.categories, .products {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.categories h2, .products h2 {
+    font-size: 30px;
+    color: var(--green);
+}
+
+.categories > p, .products > p {
+    color: #777;
+    margin: 10px 0 35px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000009;
+    font-size: 35px;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #123d2b20;
+}
+
+.category-card h3 {
+    font-size: 17px;
+    margin-top: 10px;
+}
+
+.products {
+    background: #eef3ed;
+}
+
+.search-box {
+    max-width: 500px;
+    margin: 0 auto 35px;
+}
+
+.search-box input {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
-/* Professional Background */
-
-body {
-    background:
-        radial-gradient(
-            circle at top,
-            #1e3a5f 0%,
-            #101827 45%,
-            #080e19 100%
-        );
-    background-attachment: fixed;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
 }
 
-/* Name Glow */
-
-.hero-content h1 span {
-    color: #38bdf8;
-    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+.search-box input:focus {
+    border-color: var(--green-light);
 }
 
-/* Welcome Badge */
-
-.welcome {
-    display: inline-block;
-    background: rgba(56, 189, 248, 0.1);
-    padding: 10px 18px;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    border-radius: 30px;
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
-/* Section Appearance */
-
-#about,
-#skills,
-#projects,
-#contact {
-    background: rgba(30, 41, 59, 0.35);
-    margin: 25px 5%;
-    border-radius: 20px;
-    padding: 60px 25px;
+.product-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000009;
+    transition: 0.3s;
 }
 
-/* Smooth Hover */
-
-.skill,
-.project-card {
-    transition: all 0.35s ease;
+.product-card:hover {
+    transform: translateY(-7px);
 }
 
-.skill:hover,
-.project-card:hover {
-    box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+.product-image {
+    background: #f1f5ef;
+    border-radius: 12px;
+    padding: 25px;
+    font-size: 55px;
+    margin-bottom: 15px;
 }
 
-/* Footer */
+.product-card h3 {
+    color: var(--green);
+    margin-bottom: 5px;
+}
+
+.product-card p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.product-card span {
+    color: var(--green-light);
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.contact {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.contact h2 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.contact p {
+    margin: 8px;
+}
 
 footer {
-    margin-top: 50px;
-}
-/* Theme Button */
-
-.theme-btn {
-    padding: 10px 15px;
-    font-size: 14px;
-    background: #38bdf8;
-    color: #101827;
-    border-radius: 8px;
+    background: #0b291d;
+    color: #ddd;
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
 }
 
-/* Light Mode */
+@media (max-width: 768px) {
+    header {
+        padding: 12px 5%;
+    }
 
-body.light-mode {
-    background: #f1f5f9;
-    color: #172337;
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-btn {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .hero {
+        text-align: center;
+        flex-direction: column;
+        padding: 60px 7%;
+    }
+
+    .hero-icon {
+        font-size: 90px;
+        margin-top: 30px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories, .products {
+        padding: 55px 5%;
+    }
 }
 
-body.light-mode nav,
-body.light-mode footer {
-    background: #dbeafe;
-}
+@media (max-width: 380px) {
+    .nav-links {
+        gap: 8px;
+    }
 
-body.light-mode section:not(#home) {
-    background: rgba(255, 255, 255, 0.8);
-}
-
-body.light-mode section p,
-body.light-mode nav a {
-    color: #334155;
-}
-
-body.light-mode .project-card,
-body.light-mode .skill {
-    background: white;
-    color: #172337;
+    .nav-links a {
+        font-size: 11px;
+    }
 }
