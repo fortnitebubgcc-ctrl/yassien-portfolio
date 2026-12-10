@@ -1,93 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yassien Elleithy | Portfolio</title>
+    <title>سوبر ماركت الليثي</title>
+    <meta name="description" content="سوبر ماركت الليثي - كل احتياجات بيتك في مكان واحد">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <h2>YASSIEN.</h2>
+<header>
+    <nav class="navbar">
+        <a href="#" class="logo">🛒 الليثي</a>
 
-        <ul>
-            <li><a href="#home">الرئيسية</a></li>
-            <li><a href="#about">من أنا</a></li>
-            <li><a href="#skills">مهاراتي</a></li>
-            <li><a href="#projects">مشاريعي</a></li>
-            <li><a href="#contact">تواصل معي</a></li>
-        </ul>
+        <div class="nav-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#categories">الأقسام</a>
+            <a href="#products">المنتجات</a>
+            <a href="#contact">تواصل معنا</a>
+        </div>
 
-        <button id="themeBtn" class="theme-btn">
-            ☀️ Light Mode
-        </button>
+        <a href="#products" class="nav-btn">تسوق الآن</a>
     </nav>
+</header>
 
-    <!-- Home -->
-    <section id="home">
-        <h1>I'm Yassien Elleithy</h1>
-        <h2>Future Web Developer</h2>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">أهلاً بيكم في سوبر ماركت الليثي</span>
+
+        <h1>
+            كل احتياجات بيتك
+            <span>في مكان واحد</span>
+        </h1>
 
         <p>
-            Welcome to my personal website.
-            I'm learning web development and building my future.
+            جودة تثق فيها، وأسعار تناسبك،
+            وكل اللي محتاجه موجود عندنا.
         </p>
 
-        <a href="#about">About Me</a>
-        <a href="#contact">Contact Me</a>
-    </section>
+        <a href="#products" class="main-btn">
+            اكتشف منتجاتنا
+        </a>
+    </div>
 
-    <!-- About -->
-    <section id="about">
-        <h2>من أنا؟</h2>
-        <p>
-            أنا ياسين الليثي، مهتم بتعلم البرمجة
-            وتصميم وتطوير مواقع الويب.
-            وأسعى لتطوير مهاراتي وبناء مشاريع مميزة.
-        </p>
-    </section>
+    <div class="hero-icon">🛍️</div>
+</section>
 
-    <!-- Skills -->
-    <section id="skills">
-        <h2>مهاراتي</h2>
+<section class="categories" id="categories">
+    <h2>تسوق حسب القسم</h2>
+    <p>كل اللي تحتاجه هتلاقيه عندنا</p>
 
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">JavaScript</div>
-    </section>
+    <div class="category-grid">
+        <div class="category-card">🥛 <h3>الألبان</h3></div>
+        <div class="category-card">🥤 <h3>المشروبات</h3></div>
+        <div class="category-card">🍫 <h3>السناكس</h3></div>
+        <div class="category-card">🧴 <h3>المنظفات</h3></div>
+        <div class="category-card">🍚 <h3>البقالة</h3></div>
+        <div class="category-card">🍪 <h3>المخبوزات</h3></div>
+    </div>
+</section>
 
-    <!-- Projects -->
-    <section id="projects">
-        <h2>مشاريعي</h2>
+<section class="products" id="products">
+    <h2>منتجاتنا المميزة</h2>
+    <p>اختار اللي تحتاجه من منتجاتنا</p>
 
-        <div class="project-card">
-            <h3>My First Website</h3>
-            <p>My first project using HTML and CSS.</p>
+    <div class="search-box">
+        <input type="text" id="searchInput"
+        placeholder="ابحث عن منتج...">
+    </div>
+
+    <div class="product-grid" id="productGrid">
+
+        <div class="product-card" data-name="لبن">
+            <div class="product-image">🥛</div>
+            <h3>لبن</h3>
+            <p>منتج طازج</p>
+            <span>السعر يحدد لاحقاً</span>
         </div>
 
-        <div class="project-card">
-            <h3>Portfolio Website</h3>
-            <p>My personal portfolio website.</p>
+        <div class="product-card" data-name="عصير">
+            <div class="product-image">🧃</div>
+            <h3>عصير</h3>
+            <p>مشروبات متنوعة</p>
+            <span>السعر يحدد لاحقاً</span>
         </div>
-    </section>
 
-    <!-- Contact -->
-    <section id="contact">
-        <h2>تواصل معي</h2>
-        <p>يسعدني التواصل معك!</p>
-        <a href="mailto:your-email@example.com">Send Email</a>
-    </section>
+        <div class="product-card" data-name="شوكولاتة">
+            <div class="product-image">🍫</div>
+            <h3>شوكولاتة</h3>
+            <p>تشكيلة مميزة</p>
+            <span>السعر يحدد لاحقاً</span>
+        </div>
 
-    <!-- Footer -->
-    <footer>
-        <h2>YASSIEN.</h2>
-        <p>© 2026 Yassien Elleithy. All Rights Reserved.</p>
-    </footer>
+        <div class="product-card" data-name="أرز">
+            <div class="product-image">🍚</div>
+            <h3>أرز</h3>
+            <p>من احتياجات البيت</p>
+            <span>السعر يحدد لاحقاً</span>
+        </div>
 
-    <script src="script.js"></script>
+    </div>
+</section>
 
+<section class="contact" id="contact">
+    <h2>سوبر ماركت الليثي</h2>
+    <p>شكراً لثقتكم فينا ❤️</p>
+    <p>للتواصل والطلبات قريباً</p>
+</section>
+
+<footer>
+    <p>© 2026 سوبر ماركت الليثي - جميع الحقوق محفوظة</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
