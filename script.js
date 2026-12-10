@@ -1,22 +1,16 @@
-const welcomeBtn = document.getElementById("welcomeBtn");
+const searchInput = document.getElementById("searchInput");
+const productCards = document.querySelectorAll(".product-card");
 
-if (welcomeBtn) {
-    welcomeBtn.addEventListener("click", function() {
-        alert("Welcome to Yassien's Portfolio!");
-    });
-}
+searchInput.addEventListener("input", function () {
+    const searchValue = this.value.trim().toLowerCase();
 
-// Dark Mode / Light Mode
-const themeBtn = document.getElementById("themeBtn");
+    productCards.forEach(function (card) {
+        const productName = card.dataset.name.toLowerCase();
 
-if (themeBtn) {
-    themeBtn.addEventListener("click", function() {
-        document.body.classList.toggle("light-mode");
-
-        if (document.body.classList.contains("light-mode")) {
-            themeBtn.textContent = "🌙 Dark Mode";
+        if (productName.includes(searchValue)) {
+            card.style.display = "block";
         } else {
-            themeBtn.textContent = "☀️ Light Mode";
+            card.style.display = "none";
         }
     });
-}
+});
